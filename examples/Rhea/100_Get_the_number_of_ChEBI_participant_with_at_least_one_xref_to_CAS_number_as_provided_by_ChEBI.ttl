@@ -34,7 +34,7 @@ WHERE {
   UNION
   {
     ?compound rh:chebi ?chebi .
-    ?chebi2 chemrof:has_major_microspecies_at_pH_7_3 ?chebi .
+    ?chebi2 chemrof:has_major_microspecies_at_pH7_3 ?chebi .
     ?chebi2 oboInOwl:hasDbXref ?dbXref .
     FILTER (regex(?dbXref,'^cas:'))
   }

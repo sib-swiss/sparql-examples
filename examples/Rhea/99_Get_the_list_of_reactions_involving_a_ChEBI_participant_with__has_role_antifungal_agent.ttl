@@ -38,7 +38,7 @@ WHERE {
     ?chebiRestrictionRole owl:onProperty obo:RO_0000087 .
     ?chebiRestrictionRole owl:someValuesFrom CHEBI:35718 .
 
-    ?chebi chemrof:has_major_microspecies_at_pH_7_3 ?chebiInRhea .
+    ?chebi chemrof:has_major_microspecies_at_pH7_3 ?chebiInRhea .
   }
 }
 """;

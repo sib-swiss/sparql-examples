@@ -23,12 +23,12 @@ SELECT
   ?inchi
 WHERE {
   BIND (CHEBI:29985 AS ?chebi)
-  ?chebi chemrof:inchi ?inchi ;
+  ?chebi chemrof:inchi_string ?inchi ;
     chemrof:smiles_string ?smiles ;
     chemrof:generalized_empirical_formula ?formula ;
     chemrof:mass ?mass ;
     chemrof:charge ?charge ;
-    chemrof:inchi_key_String ?inchikey ;
+    chemrof:inchi_key_string ?inchikey ;
     chemrof:monoisotopic_mass ?monoisotopicmass .
 }""";
  schema:keywords "ChEBI" , "InChI" , "Metabolite" ;
