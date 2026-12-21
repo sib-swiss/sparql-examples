@@ -8,18 +8,24 @@
 ex:61_Select_all_approved_reactions_using_CHEBI_29985_as_small_molecule_participant
   a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
   rdfs:comment "Select all approved reactions using CHEBI:29985 (L-glutamate) as small molecule participant"@en ;
-  sh:select """PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rh:<http://rdf.rhea-db.org/>
+  sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+
 SELECT
-  (COUNT(?reaction) AS ?reactionCount)
+  DISTINCT
+    ?reaction
+    ?reactionEquation
 WHERE {
   ?reaction rdfs:subClassOf rh:Reaction .
   ?reaction rh:status rh:Approved .
+  ?reaction rh:equation ?reactionEquation .
   ?reaction rh:side ?reactionSide .
-  ?reactionSide rh:contains ?smallMolecule .
-  ?smallMolecule rdfs:subClassOf+ CHEBI:29985
+  ?reactionSide rh:contains ?participant .
+  ?participant rh:compound ?compound .
+  ?compound rh:chebi CHEBI:29985 .
 }
+ORDER BY ?reaction
 """;
   schema:keywords "ChEBI" , "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
