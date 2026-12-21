@@ -6,21 +6,20 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 ex:57_Give_me_the_list_of_Rhea_generics a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
-  rdfs:comment "Give me the list of Rhea generics, type polypeptide (rh:GenericPolypeptideParticipant)"@en ;
+  rdfs:comment "Give me the list of Rhea generics of type polypeptide (rh:GenericPolypeptide)"@en ;
   sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rh: <http://rdf.rhea-db.org/>
 
 SELECT
-  ?genericSubClass
-  ?labelGenericSubClass
-  (COUNT(?genericParticipant) AS ?countGenericParticipant)
-WHERE
-{
-  ?genericSubClass rdfs:subClassOf rh:GenericParticipant .
-  ?genericSubClass rdfs:label ?labelGenericSubClass .
-  ?genericParticipant rdfs:subClassOf* ?genericSubClass .
+  ?generic
+  ?genericAc
+  ?genericName
+WHERE {
+  ?generic rdfs:subClassOf rh:GenericPolypeptide ;
+    rh:accession ?genericAc ;
+    rh:name ?genericName .
 }
-GROUP BY ?genericSubClass ?labelGenericSubClass
+ORDER BY ?genericAc
 """;
   schema:keywords "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
