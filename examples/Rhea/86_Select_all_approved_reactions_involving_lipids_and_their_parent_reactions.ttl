@@ -5,8 +5,8 @@
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
-ex:86_Select_all_approved_reactions_involving_lipids a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
-  rdfs:comment "Select all approved reactions involving *lipids* (subclass of *CHEBI:18059*) that have at least one parent reaction"@en ;
+ex:86_Select_all_approved_reactions_involving_lipids_and_their_parent_reactions a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
+  rdfs:comment "Select all approved reactions involving *lipids* (subclass of *CHEBI:18059*) together with their approved parent reactions"@en ;
   sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rh:<http://rdf.rhea-db.org/>
 PREFIX CHEBI:<http://purl.obolibrary.org/obo/CHEBI_>
