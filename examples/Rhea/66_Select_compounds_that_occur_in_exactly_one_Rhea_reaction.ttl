@@ -5,35 +5,31 @@
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
-ex:66_Select_all_compounds_and_count_their_occurrence_in_Rhea_reactions a sh:SPARQLExecutable,
+ex:66_Select_compounds_that_occur_in_exactly_one_Rhea_reaction a sh:SPARQLExecutable,
     sh:SPARQLSelectExecutable;
-  rdfs:comment "Select all compounds and count their occurrence in Rhea reactions"@en ;
+  rdfs:comment "Select the compounds that occur in exactly one approved Rhea reaction"@en ;
   sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rh:<http://rdf.rhea-db.org/>
+PREFIX rh: <http://rdf.rhea-db.org/>
 
 SELECT
-  ?reaction
-  ?reactionSide1
-  (COUNT(distinct ?participant1) AS ?side1ParticipantCount)
-  ?reactionSide2
-  (COUNT(distinct ?participant2) AS ?side2ParticipantCount)
+  ?compoundAc
+  ?chebi
+  ?compoundName
 WHERE {
   ?reaction rdfs:subClassOf rh:Reaction .
   ?reaction rh:status rh:Approved .
-
-  ?reaction rh:side ?reactionSide1 .
-  ?reactionSide1 rh:contains ?participant1 .
-  ?reactionSide1 rh:curatedOrder ?curatedOrder1 .
-
-  ?reaction rh:side ?reactionSide2 .
-  ?reactionSide2 rh:contains ?participant2 .
-  ?reactionSide2 rh:curatedOrder ?curatedOrder2 .
-
-  ?reactionSide1 rh:transformableTo ?reactionSide2 .
-  FILTER (?curatedOrder1 < ?curatedOrder2) .
+  ?reaction rh:side ?reactionSide .
+  ?reactionSide rh:contains ?participant .
+  ?participant rh:compound ?compound .
+  ?compound rh:accession ?compoundAc .
+  ?compound rh:name ?compoundName .
+  OPTIONAL {
+    ?compound rh:chebi ?chebi .
+  }
 }
-GROUP BY ?reaction ?reactionSide1 ?reactionSide2
-ORDER BY DESC(?side1ParticipantCount) DESC(?side2ParticipantCount) ?reaction
+GROUP BY ?compoundAc ?chebi ?compoundName
+HAVING (COUNT(DISTINCT ?reaction) = 1)
+ORDER BY ?compoundAc
 """;
   schema:keywords "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
