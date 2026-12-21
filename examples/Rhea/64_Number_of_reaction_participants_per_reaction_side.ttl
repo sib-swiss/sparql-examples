@@ -7,30 +7,33 @@
 
 ex:64_Number_of_reaction_participants_per_reaction_side a sh:SPARQLExecutable,
     sh:SPARQLSelectExecutable;
-  rdfs:comment "Distribution: number of reaction participants per reaction Side"@en ;
-  sh:select """PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rh:<http://rdf.rhea-db.org/>
+  rdfs:comment "Number of reaction participants on each side of each approved reaction"@en ;
+  sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
+
 SELECT
   ?reaction
-  ?reactionEquation
+  ?reactionSide1
+  (COUNT(DISTINCT ?participant1) AS ?side1ParticipantCount)
+  ?reactionSide2
+  (COUNT(DISTINCT ?participant2) AS ?side2ParticipantCount)
 WHERE {
   ?reaction rdfs:subClassOf rh:Reaction .
   ?reaction rh:status rh:Approved .
-  ?reaction rh:equation ?reactionEquation .
 
   ?reaction rh:side ?reactionSide1 .
   ?reactionSide1 rh:contains ?participant1 .
-  ?participant1 rh:compound ?compound1 .
-  ?compound1 rh:chebi CHEBI:29985 .
+  ?reactionSide1 rh:curatedOrder ?curatedOrder1 .
 
   ?reaction rh:side ?reactionSide2 .
   ?reactionSide2 rh:contains ?participant2 .
-  ?participant2 rh:compound ?compound2 .
-  ?compound2 rh:chebi CHEBI:58359 .
+  ?reactionSide2 rh:curatedOrder ?curatedOrder2 .
 
   ?reactionSide1 rh:transformableTo ?reactionSide2 .
+  FILTER (?curatedOrder1 < ?curatedOrder2)
 }
-ORDER BY ?reaction""" ;
+GROUP BY ?reaction ?reactionSide1 ?reactionSide2
+ORDER BY DESC(?side1ParticipantCount) DESC(?side2ParticipantCount) ?reaction
+""" ;
   schema:keywords "ChEBI" , "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
