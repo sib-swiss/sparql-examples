@@ -7,15 +7,19 @@
 
 ex:63_Select_all_approved_reactions_using_L-glutamine_AND_L-glutamate_in_different_reaction_sides
   a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
-  rdfs:comment "Select all approved reactions using L-glutamine (CHEBI:29985) AND L-glutamate (CHEBI:58359) in different reaction sides"@en ;
-  sh:select """PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rh:<http://rdf.rhea-db.org/>
+  rdfs:comment "Select all approved reactions using L-glutamate (CHEBI:29985) AND L-glutamine (CHEBI:58359) in different reaction sides"@en ;
+  sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+
 SELECT
-  (COUNT(?reaction) AS ?reactionCount)
+  DISTINCT
+    ?reaction
+    ?reactionEquation
 WHERE {
   ?reaction rdfs:subClassOf rh:Reaction .
   ?reaction rh:status rh:Approved .
+  ?reaction rh:equation ?reactionEquation .
 
   ?reaction rh:side ?reactionSide1 .
   ?reactionSide1 rh:contains ?participant1 .
@@ -27,8 +31,10 @@ WHERE {
   ?participant2 rh:compound ?compound2 .
   ?compound2 rh:chebi CHEBI:58359 .
 
-  ?reactionSide1 rh:transformableTo ?reactionSide2
+  # rh:transformableTo links the two different sides of a reaction
+  ?reactionSide1 rh:transformableTo ?reactionSide2 .
 }
+ORDER BY ?reaction
 """;
   schema:keywords "ChEBI" , "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
