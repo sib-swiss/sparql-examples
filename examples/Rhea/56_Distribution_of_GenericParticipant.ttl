@@ -5,21 +5,21 @@
 
 ex:56_Distribution_of_GenericParticipant a sh:SPARQLExecutable,
         sh:SPARQLSelectExecutable ;
-  rdfs:comment """Distribution of GenericParticipant"""@en ;
-  sh:select """PREFIX rh: <http://rdf.rhea-db.org/>
-PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
+  rdfs:comment "Distribution of generic participants over the generic compound types (subclasses of rh:GenericCompound)"@en ;
+  sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
 
 SELECT
-  ?genericSubClass
-  ?labelGenericSubClass
-  (COUNT(?genericParticipant) AS ?countGenericParticipant)
-WHERE
-{
-  ?genericSubClass rdfs:subClassOf rh:GenericParticipant .
-  ?genericSubClass rdfs:label ?labelGenericSubClass .
-  ?genericParticipant rdfs:subClassOf* ?genericSubClass .
+  ?genericType
+  (COUNT(?generic) AS ?genericCount)
+WHERE {
+  ?genericType rdfs:subClassOf rh:GenericCompound .
+  OPTIONAL {
+    ?generic rdfs:subClassOf ?genericType .
+  }
 }
-GROUP BY ?genericSubClass ?labelGenericSubClass
+GROUP BY ?genericType
+ORDER BY DESC(?genericCount)
 """;
  schema:keywords "Metabolite" ;
  schema:target <https://sparql.rhea-db.org/sparql> .
