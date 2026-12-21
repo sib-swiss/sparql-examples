@@ -5,9 +5,9 @@
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
-ex:130_Where_are_the_human_genes_encoding_enzymes_metabolizing_cholesterol_expressed
+ex:130_Rhea_reactions_catalyzed_by_the_proteins_of_an_OrthoDB_group
   a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
-  rdfs:comment "Where are the human genes encoding enzymes metabolizing cholesterol expressed?"@en;
+  rdfs:comment "Rhea reactions catalyzed by the UniProt proteins of the OrthoDB group 2906at28890, with the cross-references of their directional and bidirectional forms"@en;
   sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX up: <http://purl.uniprot.org/core/>
 PREFIX : <http://purl.orthodb.org/>
