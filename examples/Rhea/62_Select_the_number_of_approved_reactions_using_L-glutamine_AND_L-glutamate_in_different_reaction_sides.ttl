@@ -7,27 +7,30 @@
 
 ex:62_Select_the_number_of_approved_reactions_using_L-glutamine_AND_L-glutamate_in_different_reaction_sides
   a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
-  rdfs:comment "Select the number of approved reactions using L-glutamine (CHEBI:29985) AND L-glutamate (CHEBI:58359) in different reaction sides"@en ;
-  sh:select """PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rh:<http://rdf.rhea-db.org/>
+  rdfs:comment "Select the number of approved reactions using L-glutamate (CHEBI:29985) AND L-glutamine (CHEBI:58359) in different reaction sides"@en ;
+  sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rh: <http://rdf.rhea-db.org/>
+PREFIX CHEBI: <http://purl.obolibrary.org/obo/CHEBI_>
+
 SELECT
-  ?reaction
-  ?reactionEquation
+  (COUNT(DISTINCT ?reaction) AS ?reactionCount)
 WHERE {
   ?reaction rdfs:subClassOf rh:Reaction .
   ?reaction rh:status rh:Approved .
-  ?reaction rh:equation ?reactionEquation .
-  ?reaction rh:side ?reactionSide .
-  ?reactionSide rh:contains ?participant .
-  ?participant rh:compound ?compound .
-  ?compound rh:chebi CHEBI:29985
-}
 
-# There are several way to indicate that the reaction sides must be different:
-# - ?reactionSide1 rh:transformableTo ?reactionSide2
-# FILTER (?reactionSide1 != ?reactionSide2)
-#It is better to use rh:transformableTo predicate.
+  ?reaction rh:side ?reactionSide1 .
+  ?reactionSide1 rh:contains ?participant1 .
+  ?participant1 rh:compound ?compound1 .
+  ?compound1 rh:chebi CHEBI:29985 .
+
+  ?reaction rh:side ?reactionSide2 .
+  ?reactionSide2 rh:contains ?participant2 .
+  ?participant2 rh:compound ?compound2 .
+  ?compound2 rh:chebi CHEBI:58359 .
+
+  # rh:transformableTo links the two different sides of a reaction
+  ?reactionSide1 rh:transformableTo ?reactionSide2 .
+}
 """;
   schema:keywords "ChEBI" , "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
