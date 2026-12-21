@@ -9,12 +9,11 @@ ex:47_Select_all_children_reactions_and_give_the_number_of_parent_reactions a sh
     sh:SPARQLSelectExecutable;
   rdfs:comment "Select all children reactions and give the number of parent reactions."@en;
   sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX rh:<http://rdf.rhea-db.org/>
+PREFIX rh: <http://rdf.rhea-db.org/>
 
-SELECT 
-  (COUNT(?reactionChild) AS ?isARelationCount) 
-  (COUNT(distinct ?reactionChild) AS ?uniqueReactionChildCount) 
-  (COUNT(distinct ?reactionParent) AS ?uniqueReactionParentCount) 
+SELECT
+  ?reactionChild
+  (COUNT(DISTINCT ?reactionParent) AS ?parentReactionCount)
 WHERE {
   ?reactionChild rdfs:subClassOf rh:Reaction .
   ?reactionChild rh:status rh:Approved .
@@ -22,5 +21,7 @@ WHERE {
   ?reactionParent rh:status rh:Approved .
   ?reactionChild rdfs:subClassOf ?reactionParent .
 }
+GROUP BY ?reactionChild
+ORDER BY DESC(?parentReactionCount) ?reactionChild
 """;
   schema:target <https://sparql.rhea-db.org/sparql> .
