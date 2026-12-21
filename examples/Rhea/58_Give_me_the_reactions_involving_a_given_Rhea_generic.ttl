@@ -12,15 +12,16 @@ ex:58_Give_me_the_reactions_involving_a_given_Rhea_generic a sh:SPARQLExecutable
 PREFIX rh: <http://rdf.rhea-db.org/>
 
 SELECT
-  ?genericSubClass
-  ?labelGenericSubClass
-  (COUNT(?genericParticipant) AS ?countGenericParticipant)
-WHERE
-{
-  ?genericSubClass rdfs:subClassOf rh:GenericParticipant .
-  ?genericSubClass rdfs:label ?labelGenericSubClass .
-  ?genericParticipant rdfs:subClassOf* ?genericSubClass .
-} GROUP BY ?genericSubClass ?labelGenericSubClass
+  ?reaction
+  ?reactionEquation
+WHERE {
+  ?generic rh:accession "GENERIC:11964" .
+  ?reaction rdfs:subClassOf rh:Reaction ;
+    rh:status rh:Approved ;
+    rh:equation ?reactionEquation ;
+    rh:side/rh:contains/rh:compound ?generic .
+}
+ORDER BY ?reaction
 """;
   schema:keywords "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
