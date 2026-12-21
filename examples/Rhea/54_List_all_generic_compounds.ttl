@@ -6,19 +6,22 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 ex:54_List_all_generic_compounds a sh:SPARQLExecutable, sh:SPARQLSelectExecutable;
-  rdfs:comment "List all generic compounds"@en ;
+  rdfs:comment "List all generic compounds, the members of the generic compound types (subclasses of rh:GenericCompound)"@en ;
   sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rh: <http://rdf.rhea-db.org/>
 
 SELECT
   ?compound
+  ?compoundAc
   ?compoundName
-WHERE
-{
-  ?compound rdfs:subClassOf rh:Polymer .
-  ?compound rh:name ?compoundName .
+  ?genericType
+WHERE {
+  ?genericType rdfs:subClassOf rh:GenericCompound .
+  ?compound rdfs:subClassOf ?genericType ;
+    rh:accession ?compoundAc ;
+    rh:name ?compoundName .
 }
-ORDER BY (?compound)
+ORDER BY ?compound
 """;
   schema:keywords "Metabolite" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
