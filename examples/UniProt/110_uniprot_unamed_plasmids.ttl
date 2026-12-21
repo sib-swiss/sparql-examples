@@ -5,22 +5,23 @@
 
 ex:110_uniprot_unamed_plasmids a sh:SPARQLExecutable,
         sh:SPARQLSelectExecutable ;
-    rdfs:comment "Sometimes it is known that a gene encoding a protein UniProtKB is located on a plasmid or an organelle, but the name of the plasmid is unknown."@en ;
+    rdfs:comment "Sometimes it is known that a gene encoding a UniProtKB protein is located on a plasmid, but the name of the plasmid is unknown. This query lists those proteins."@en ;
     sh:prefixes _:sparql_examples_prefixes ;
     sh:select """PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX up: <http://purl.uniprot.org/core/>
 
-SELECT 
-    ?protein 
-    ?plasmidOrOrganelle
-    ?label
+SELECT
+    ?protein
+    ?plasmid
 WHERE {
     ?protein a up:Protein ;
-      up:encodedIn ?plasmidOrOrganelle .
-    OPTIONAL {
-        ?plasmidOrOrganelle rdfs:label ?label .
+      up:encodedIn ?plasmid .
+    ?plasmid a up:Plasmid .
+    FILTER NOT EXISTS {
+        ?plasmid rdfs:label ?label .
     }
-}""" ;
+}
+""" ;
     schema:keywords "gene location" ;
     schema:target <https://sparql.uniprot.org/sparql/> .
 
