@@ -38,7 +38,7 @@ WHERE {
 
   ?reactionSide1 rh:transformableTo ?reactionSide2
 
-  FILTER(?chebi1<?chebi2)
+  FILTER(STR(?chebi1) < STR(?chebi2))
 }
 GROUP BY ?chebi1 ?chebi2 ?compound1Name ?compound2Name
 ORDER BY DESC (?reactionCount)
