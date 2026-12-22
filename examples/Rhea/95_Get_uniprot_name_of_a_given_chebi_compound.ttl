@@ -21,13 +21,12 @@ SELECT
 WHERE {
   BIND(CHEBI:57416 AS ?chebi)
   ?chebi rdfs:label ?chebiName .
-  ?chebi oboInOwl:hasRelatedSynonym ?chebiUniprotName .
+  ?chebi oboInOwl:hasSynonym ?chebiUniprotName .
   ?axiom a owl:Axiom .
   ?axiom owl:annotatedSource ?chebi .
-  ?axiom owl:annotatedProperty oboInOwl:hasRelatedSynonym .
+  ?axiom owl:annotatedProperty oboInOwl:hasSynonym .
   ?axiom owl:annotatedTarget ?chebiUniprotName .
-  ?axiom oboInOwl:hasDbXref ?dbXref .
-  FILTER (?dbXref="UniProt")
+  ?axiom oboInOwl:hasDbXref "UniProt".
 }""";
   schema:keywords "ChEBI" , "Metabolite" , "Cross-Reference" ;
   schema:target <https://sparql.rhea-db.org/sparql> .
